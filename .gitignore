@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.so
+prototype/native/target/
+research/p7/native/testbox
+.venv/
+.pytest_cache/

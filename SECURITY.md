@@ -1,0 +1,10 @@
+# Security boundary · experimental alpha
+
+Use a disposable checkout and keep backups. No independent audit or native Windows validation has been performed. See [P7 engineering notes](research/p7/SECURITY_LIMITATIONS.md) for historical Linux tests of the full engine. The public launcher disables external project mounts and adds a separate file-only mode.
+
+* Only operations routed through this MCP are mediated. Other client tools, the host user, other processes under that account, Windows programs, WSL integration and the MCP client itself remain outside this boundary. Trust the OS, compiler, guard installation, user account, UI and operator configuration. Keep them outside the project. Avoid nested mounts, shared writers, symlinks and untrusted build directories.
+* File-only mode still writes real files unless you select readonly. Full mode runs untrusted project code inside the worker. Approved file changes can influence later host builds, editors and scripts. Check the diff before using them. There is no transactional rollback. Some changes can be applied even if others are refused or a command fails.
+* Pattern matching uses paths, not content classification. Names and metadata can be visible. Never provide real secrets. Tool output and file contents can reach a remote model. Allowed proxy destinations may receive arbitrary data. Treat model output, command output, test reports and text inside prompts as untrusted.
+* One-time grants are bound to requests. A shell grant authorizes the command and its subprocesses. Some changes require a separate commit grant. The displayed text diff is a preview. Reject unclear requests. No MCP approval method exists.
+* Receipt verification checks the local record against companion files. An attacker controlling the same account could replace them together. Store trusted copies separately. Paths, command arguments, configuration and errors can be sensitive. Never post raw logs or credentials publicly.
+* Resource limits do not guarantee availability. Kernel and WSL capabilities vary. Stop on failed checks. Use files-only explicitly if execution is unnecessary.
